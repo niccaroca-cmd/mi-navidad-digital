@@ -1,0 +1,211 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+    background: radial-gradient(circle, #12603b, #031b12);
+    overflow-x: hidden;
+}
+
+/* Nieve animada */
+
+body::before,
+body::after {
+    content: "❄  ·  ❄  ·  ❄  ·  ❄";
+    position: fixed;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    font-size: 25px;
+    color: white;
+    opacity: 0.5;
+    pointer-events: none;
+    animation: nieve 10s linear infinite;
+}
+
+body::after {
+    left: 35%;
+    animation-duration: 15s;
+    animation-delay: -5s;
+}
+
+@keyframes nieve {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Tarjeta */
+
+.tarjeta {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #07502f, #032719);
+    border: 2px solid #d6b45b;
+    border-radius: 25px;
+    box-shadow: 0 0 35px #d6b45b55;
+}
+
+/* Luces */
+
+.luces {
+    font-size: 25px;
+    margin-bottom: 20px;
+    animation: brillo 2s infinite alternate;
+}
+
+@keyframes brillo {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* Árbol */
+
+.arbol {
+    font-size: 100px;
+    margin: 10px;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Textos */
+
+.etiqueta {
+    color: #e5c878;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+h1 {
+    color: #f5d77b;
+    font-size: 38px;
+    margin: 10px 0;
+    text-shadow: 0 0 15px #d6b45b;
+}
+
+h2 {
+    color: #f8e7bd;
+    font-size: 19px;
+}
+
+.separador {
+    color: gold;
+    margin: 20px;
+}
+
+.mensaje {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #f5f0e5;
+    margin: 25px 0;
+}
+
+/* Botones */
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e7c66e, #b68a32);
+    color: #17351e;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #e7c66e;
+}
+
+.boton-whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+/* Mensaje sorpresa */
+
+#sorpresa {
+    padding: 15px;
+    margin: 20px 0;
+    background: #ffffff12;
+    border: 1px solid #d6b45b;
+    border-radius: 15px;
+    animation: aparecer 1s ease;
+}
+
+.oculto {
+    display: none;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.firma {
+    margin-top: 25px;
+    color: #e5c878;
+    font-style: italic;
+}
+
+
+/* CORRECCIÓN DE ESPACIOS */
+
+.tarjeta {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    overflow: hidden;
+}
+
+button {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.boton-whatsapp {
+    width: 100%;
+    margin: 20px auto;
+}
+
+.firma {
+    display: block;
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
